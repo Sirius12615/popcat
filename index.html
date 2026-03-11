@@ -36,14 +36,29 @@
             background-position: bottom;
             background-size: contain;
             background-repeat: no-repeat;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 0.6em;
         }
 
-        #p {
+        .cat-img.closed {
             background-image: url('imgs/p.png');
         }
 
-        #op {
+        .cat-img.open {
             background-image: url('imgs/op.png');
+        }
+
+        .counter-bump {
+            animation: bump 180ms ease;
+        }
+
+        @keyframes bump {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.25); }
+            100% { transform: scale(1); }
         }
     </style>
 </head>
@@ -51,8 +66,32 @@
 
     <div class="container">
         <img class="title" src="imgs/popcat.svg" alt="POPCAT">
-        <div class="cat-img" id="p">0</div>
+        <div class="cat-img closed" id="cat">0</div>
     </div>
+
+    <script>
+        const cat = document.getElementById('cat');
+        let count = 0;
+
+        function popOnce() {
+            count += 1;
+            cat.textContent = count;
+
+            cat.classList.remove('counter-bump');
+            void cat.offsetWidth;
+            cat.classList.add('counter-bump');
+
+            cat.classList.remove('closed');
+            cat.classList.add('open');
+
+            setTimeout(() => {
+                cat.classList.remove('open');
+                cat.classList.add('closed');
+            }, 90);
+        }
+
+        cat.addEventListener('click', popOnce);
+    </script>
 
 </body>
 </html>
